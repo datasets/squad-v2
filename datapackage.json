@@ -123,7 +123,7 @@
           {
             "name": "answer_index",
             "type": "integer",
-            "description": "Position in the source list for that question and kind, from 0. Several crowdworkers answered each dev question, so answers repeat."
+            "description": "Position in the source list for that question and kind, from 0. Answerable dev questions have one to six answers from different crowdworkers, so answers repeat."
           },
           {
             "name": "answer_start",
