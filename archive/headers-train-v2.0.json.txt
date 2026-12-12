@@ -1,0 +1,23 @@
+HTTP/2 200 
+server: GitHub.com
+content-type: application/json; charset=utf-8
+last-modified: Fri, 13 Oct 2023 20:58:44 GMT
+access-control-allow-origin: *
+etag: "6529af84-282c171"
+expires: Sat, 12 Dec 2026 20:44:14 GMT
+cache-control: max-age=600
+x-proxy-cache: MISS
+x-github-request-id: F202:2A481F:1DF44DF:1E4F4F7:6B1DAFC5
+x-github-edge-region: fra
+accept-ranges: bytes
+age: 1
+date: Sat, 12 Dec 2026 20:34:15 GMT
+via: 1.1 varnish
+x-served-by: cache-par-lfpg1960063-PAR
+x-cache: MISS
+x-cache-hits: 0
+x-timer: S1797107655.685839,VS0,VE1138
+vary: Accept-Encoding
+x-fastly-request-id: 0ff2be8dba6f3428b590e137a3036c6aaf34b2d7
+content-length: 42123633
+

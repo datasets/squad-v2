@@ -1,0 +1,337 @@
+{
+  "name": "squad-v2",
+  "title": "SQuAD 2.0: Stanford Question Answering Dataset",
+  "description": "About 140,000 reading-comprehension questions on 20,000 Wikipedia paragraphs, written by crowdworkers, a third of which deliberately have no answer in the text: the benchmark a machine must pass by answering from the passage, or saying it can't. SQuAD 2.0 (2018) as relational CSV tables, with exact answer offsets and the original training and development splits.",
+  "status": "enriched",
+  "version": "2.0",
+  "keywords": [
+    "SQuAD 2.0",
+    "Stanford Question Answering Dataset",
+    "reading comprehension dataset",
+    "question answering benchmark",
+    "unanswerable questions",
+    "extractive question answering",
+    "NLP benchmark dataset",
+    "machine reading dataset",
+    "Wikipedia questions and answers",
+    "SQuAD CSV"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "title": "Creative Commons Attribution-ShareAlike 4.0: \"Download a copy of the dataset (distributed under the CC BY-SA 4.0 license)\" (SQuAD site). Passages are Wikipedia text; credit the dataset authors and Wikipedia.",
+      "path": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SQuAD 2.0 training set (train-v2.0.json)",
+      "path": "https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json"
+    },
+    {
+      "title": "SQuAD 2.0 development set (dev-v2.0.json)",
+      "path": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"
+    },
+    {
+      "title": "SQuAD explorer (official site)",
+      "path": "https://rajpurkar.github.io/SQuAD-explorer/"
+    },
+    {
+      "title": "Rajpurkar, Jia and Liang (2018), Know What You Don't Know: Unanswerable Questions for SQuAD",
+      "path": "https://arxiv.org/abs/1806.03822"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "questions",
+      "path": "data/questions.csv",
+      "title": "Questions (one row per question)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Question ID as in the source."
+          },
+          {
+            "name": "split",
+            "type": "string",
+            "description": "train (training set) or dev (development set). The official test set is withheld by its authors and not public.",
+            "constraints": {
+              "enum": [
+                "train",
+                "dev"
+              ]
+            }
+          },
+          {
+            "name": "article_index",
+            "type": "integer",
+            "description": "Position of the article in its split, from 0."
+          },
+          {
+            "name": "paragraph_index",
+            "type": "integer",
+            "description": "Position of the paragraph in its article, from 0."
+          },
+          {
+            "name": "question",
+            "type": "string",
+            "description": "The question, exactly as written."
+          },
+          {
+            "name": "is_impossible",
+            "type": "boolean",
+            "description": "True if the question has no answer in its paragraph (written to look answerable)."
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "answers",
+      "path": "data/answers.csv",
+      "title": "Answers and plausible (wrong) answers",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "question_id",
+            "type": "string",
+            "description": "Question ID (questions.id)."
+          },
+          {
+            "name": "answer_kind",
+            "type": "string",
+            "description": "answer: a correct answer span; plausible: for an unanswerable question, a span that looks right but is not (a distractor, not a label).",
+            "constraints": {
+              "enum": [
+                "answer",
+                "plausible"
+              ]
+            }
+          },
+          {
+            "name": "answer_index",
+            "type": "integer",
+            "description": "Position in the source list for that question and kind, from 0. Several crowdworkers answered each dev question, so answers repeat."
+          },
+          {
+            "name": "answer_start",
+            "type": "integer",
+            "description": "Character offset of the span in the paragraph's context (Python string indexing, from 0)."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "description": "The answer text; context[answer_start : answer_start + len(text)] equals it for every row."
+          }
+        ],
+        "primaryKey": [
+          "question_id",
+          "answer_kind",
+          "answer_index"
+        ]
+      }
+    },
+    {
+      "name": "paragraphs",
+      "path": "data/paragraphs.csv",
+      "title": "Wikipedia paragraphs (contexts)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "split",
+            "type": "string",
+            "description": "train (training set) or dev (development set). The official test set is withheld by its authors and not public.",
+            "constraints": {
+              "enum": [
+                "train",
+                "dev"
+              ]
+            }
+          },
+          {
+            "name": "article_index",
+            "type": "integer",
+            "description": "Position of the article in its split, from 0."
+          },
+          {
+            "name": "paragraph_index",
+            "type": "integer",
+            "description": "Position of the paragraph in its article, from 0."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Wikipedia article title as in the source (underscores for spaces)."
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "The paragraph text, exactly as in the source."
+          }
+        ],
+        "primaryKey": [
+          "split",
+          "article_index",
+          "paragraph_index"
+        ]
+      }
+    },
+    {
+      "name": "articles",
+      "path": "data/articles.csv",
+      "title": "Articles, with paragraph and question counts",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "split",
+            "type": "string",
+            "description": "train (training set) or dev (development set). The official test set is withheld by its authors and not public.",
+            "constraints": {
+              "enum": [
+                "train",
+                "dev"
+              ]
+            }
+          },
+          {
+            "name": "article_index",
+            "type": "integer",
+            "description": "Position of the article in its split, from 0."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Wikipedia article title."
+          },
+          {
+            "name": "paragraphs",
+            "type": "integer",
+            "description": "Paragraphs from the article."
+          },
+          {
+            "name": "questions",
+            "type": "integer",
+            "description": "Questions on the article."
+          },
+          {
+            "name": "unanswerable",
+            "type": "integer",
+            "description": "Of those, questions with no answer."
+          }
+        ],
+        "primaryKey": [
+          "split",
+          "article_index"
+        ]
+      }
+    },
+    {
+      "name": "splits",
+      "path": "data/splits.csv",
+      "title": "Size of the training and development sets",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "split",
+            "type": "string",
+            "description": "train (training set) or dev (development set). The official test set is withheld by its authors and not public.",
+            "constraints": {
+              "enum": [
+                "train",
+                "dev"
+              ]
+            }
+          },
+          {
+            "name": "split_name",
+            "type": "string",
+            "description": "Name of the split."
+          },
+          {
+            "name": "articles",
+            "type": "integer",
+            "description": "Articles."
+          },
+          {
+            "name": "paragraphs",
+            "type": "integer",
+            "description": "Paragraphs."
+          },
+          {
+            "name": "questions",
+            "type": "integer",
+            "description": "Questions."
+          },
+          {
+            "name": "answerable",
+            "type": "integer",
+            "description": "Questions with an answer."
+          },
+          {
+            "name": "unanswerable",
+            "type": "integer",
+            "description": "Questions with no answer."
+          },
+          {
+            "name": "unanswerable_percent",
+            "type": "number",
+            "description": "Unanswerable as a percent of questions, 1 decimal."
+          }
+        ],
+        "primaryKey": [
+          "split"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "unanswerable-share",
+      "title": "A third of the training questions have no answer, and half of the development ones",
+      "description": "Share of questions written to have no answer in their paragraph: 43,000 of 130,000 in the training set (33%) and 5,900 of 11,900 in the development set (50%).",
+      "resourceName": "splits",
+      "specType": "plot",
+      "spec": {
+        "height": 200,
+        "marginLeft": 130,
+        "x": {
+          "grid": true,
+          "domain": [
+            0,
+            100
+          ],
+          "label": "Questions with no answer (%)"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "unanswerable_percent",
+            "y": "split_name",
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}
